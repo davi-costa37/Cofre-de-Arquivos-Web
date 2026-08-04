@@ -1,0 +1,22 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /files/{fileId} {
+      allow read, delete: if request.auth != null && request.auth.uid == resource.data.uid;
+      allow create: if request.auth != null && request.auth.uid == request.resource.data.uid;
+
+      // permite atualizar campos como "favorite" e "category", mas nunca o dono (uid) do arquivo
+      allow update: if request.auth != null
+        && request.auth.uid == resource.data.uid
+        && request.resource.data.uid == resource.data.uid;
+
+      match /chunks/{chunkId} {
+        allow read, delete: if request.auth != null
+          && request.auth.uid == get(/databases/$(database)/documents/files/$(fileId)).data.uid;
+        allow create: if request.auth != null
+          && request.auth.uid == get(/databases/$(database)/documents/files/$(fileId)).data.uid;
+        allow update: if false;
+      }
+    }
+  }
+}

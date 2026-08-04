@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Repositorio de Arquivos | empirelion</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="config-warning" class="config-warning" style="display:none;">
+  <h2>Configuração necessária</h2>
+  <p>Este site precisa das credenciais do <strong>seu</strong> projeto Firebase para funcionar. Abra o arquivo <code>firebase-config.js</code> e preencha o objeto <code>firebaseConfig</code> (procure por <code>SEU_API_KEY_AQUI</code>) com os dados do seu projeto no <a href="https://console.firebase.google.com" target="_blank">Console do Firebase</a>.</p>
+  <p>Depois de colar a config, habilite:</p>
+  <p>1. <strong>Authentication</strong> → método "E-mail/senha".<br>
+     2. <strong>Firestore Database</strong> → criar banco (modo produção) e aplicar as regras de segurança do arquivo <code>firestore.rules</code>.</p>
+  <p>Veja o <code>README.md</code> para o passo a passo completo.</p>
+</div>
+
+<div class="topbar" id="topbar" style="display:none;">
+  <div class="brand"><span class="mark"></span> ARQUIVO</div>
+  <div id="userbox"></div>
+</div>
+
+<div id="auth-screen">
+  <h1>Bem-vindo(a)</h1>
+  <p class="sub">Entre com sua conta para acessar o cofre</p>
+  <div class="field">
+    <label for="email">E-mail</label>
+    <input id="email" type="email" autocomplete="email" placeholder="voce@exemplo.com">
+  </div>
+  <div class="field">
+    <label for="password">Senha</label>
+    <input id="password" type="password" autocomplete="current-password" placeholder="••••••••">
+  </div>
+  <div id="auth-actions">
+    <button class="ghost" id="btn-signup">Criar conta</button>
+    <button id="btn-login">Entrar</button>
+  </div>
+  <button class="link-btn" id="btn-forgot">Esqueci minha senha</button>
+  <div id="auth-error"></div>
+</div>
+
+<div id="app-screen" style="display:none;">
+
+  <div class="upload-block">
+    <div class="drop" id="drop">
+      <b>Solte um arquivo aqui</b>
+      ou clique para escolher do computador
+      <small>Armazenado como texto no Firestore, dividido em pedaços · limite: 20 MB por arquivo</small>
+    </div>
+    <input type="file" id="fileInput">
+    <div class="field category-field">
+      <label for="upload-category">Categoria para o próximo envio</label>
+      <select id="upload-category"></select>
+    </div>
+    <div id="upload-progress"></div>
+  </div>
+
+  <div class="toolbar">
+    <input type="text" id="search-input" placeholder="Buscar por nome do arquivo...">
+    <select id="category-filter"></select>
+    <button class="ghost star-toggle" id="btn-fav-filter" title="Mostrar somente favoritos">
+      <span class="star">★</span> Favoritos
+    </button>
+  </div>
+
+  <div class="index-row">
+    <h2>Seus arquivos</h2>
+    <span id="file-count">0 itens</span>
+  </div>
+  <table id="file-table" style="display:none;">
+    <thead>
+      <tr>
+        <th></th>
+        <th>Nome</th>
+        <th>Categoria</th>
+        <th>Tamanho</th>
+        <th>Enviado em</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody id="file-list"></tbody>
+  </table>
+  <div id="empty-state">Nenhum arquivo ainda. O cofre está vazio.</div>
+
+  <div id="pagination"></div>
+</div>
+
+<script type="module" src="firebase-config.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
