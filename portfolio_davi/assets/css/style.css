@@ -1,0 +1,143 @@
+/* Ajustes finos sobre o Bootstrap. Uma cor de destaque, sem sombras nem gradientes. */
+
+:root {
+    --bs-primary: #3b82f6;
+    --bs-primary-rgb: 59, 130, 246;
+    --bs-link-color: #3b82f6;
+    --bs-link-color-rgb: 59, 130, 246;
+    --bs-link-hover-color: #2563eb;
+    --bs-link-hover-color-rgb: 37, 99, 235;
+    --bs-body-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --linha: var(--bs-border-color);
+}
+
+[data-bs-theme="dark"] {
+    --bs-body-bg: #0b0d10;
+    --bs-body-color: #d7dbe0;
+    --bs-secondary-color: #8b929b;
+    --bs-border-color: #22262c;
+}
+
+[data-bs-theme="light"] {
+    --bs-body-bg: #ffffff;
+    --bs-body-color: #1a1d21;
+    --bs-secondary-color: #5f6670;
+    --bs-border-color: #e3e5e8;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+
+main.container,
+.site-footer {
+    max-width: 760px;
+}
+
+/* Navbar */
+.site-nav {
+    background-color: var(--bs-body-bg);
+    border-bottom: 1px solid var(--linha);
+}
+
+.site-nav .navbar-brand {
+    color: var(--bs-body-color);
+}
+
+.site-nav .nav-link {
+    font-size: 0.9rem;
+    color: var(--bs-secondary-color);
+}
+
+.site-nav .nav-link:hover,
+.site-nav .nav-link.active {
+    color: var(--bs-body-color);
+}
+
+/* Apresentação */
+.hero {
+    padding: 4.5rem 0 3.5rem;
+}
+
+.perfil-img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 1px solid var(--linha);
+}
+
+/* Seções */
+.bloco {
+    padding: 2.5rem 0;
+    border-top: 1px solid var(--linha);
+}
+
+.titulo-secao {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--bs-secondary-color);
+    margin-bottom: 1.5rem;
+}
+
+.linha-item + .linha-item {
+    margin-top: 1.5rem;
+}
+
+/* Projetos */
+.projeto {
+    padding: 1.25rem;
+    border: 1px solid var(--linha);
+    border-radius: 6px;
+    transition: border-color 0.15s;
+}
+
+.projeto:hover {
+    border-color: var(--bs-secondary-color);
+}
+
+.projeto h3 a {
+    color: var(--bs-body-color);
+    text-decoration: none;
+}
+
+.projeto h3 a::after {
+    content: " ↗";
+    font-weight: 400;
+    color: var(--bs-secondary-color);
+}
+
+.projeto h3 a:hover {
+    color: var(--bs-primary);
+}
+
+.projeto p {
+    font-size: 0.92rem;
+}
+
+/* Filtros: botão ativo em tom neutro */
+.btn-group .btn.active {
+    background-color: var(--bs-body-color);
+    border-color: var(--bs-body-color);
+    color: var(--bs-body-bg);
+}
+
+/* Rodapé */
+.site-footer {
+    padding: 1.5rem 0 3rem;
+    border-top: 1px solid var(--linha);
+}
+
+@media (max-width: 575.98px) {
+    .hero {
+        padding-top: 3rem;
+    }
+}

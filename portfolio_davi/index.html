@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Davi Pires | Desenvolvedor de Software</title>
+    <meta name="description" content="Portfólio de Davi Pires, estudante de ADS, com projetos em Java, Python e Web.">
+    <link rel="icon" type="image/jpeg" href="assets/img/favicon.png">
+
+    <script>
+        // Aplica o tema salvo antes da renderização, evitando piscar.
+        try {
+            document.documentElement.setAttribute('data-bs-theme', localStorage.getItem('portfolio-theme') === 'light' ? 'light' : 'dark');
+        } catch (e) {}
+    </script>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="90">
+
+    <nav class="navbar navbar-expand-md sticky-top site-nav">
+        <div class="container">
+            <a class="navbar-brand fw-semibold" href="#topo">Davi Pires</a>
+            <button class="navbar-toggler border-0 px-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Abrir menu">
+                <i class="bi bi-list fs-3"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto align-items-md-center gap-md-2">
+                    <li class="nav-item"><a class="nav-link" href="#sobre">Sobre</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#experiencia">Experiência</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projetos">Projetos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#habilidades">Habilidades</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+                    <li class="nav-item">
+                        <button id="themeToggle" class="btn btn-sm btn-outline-secondary ms-md-2" type="button" aria-label="Alternar tema">
+                            <i class="bi bi-sun"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container" id="topo">
+
+        <!-- Apresentação -->
+        <header class="hero row align-items-center g-4">
+            <div class="col-auto">
+                <img src="assets/img/perfil.jpg" alt="Foto de Davi Pires" class="perfil-img" width="120" height="120">
+            </div>
+            <div class="col">
+                <h1 class="h2 fw-semibold mb-1">Davi Pires</h1>
+                <p class="text-body-secondary mb-3">Desenvolvedor de software · Estudante de ADS na FATEC Zona Leste</p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a class="btn btn-primary btn-sm" href="Davi_Pires_Costa_Curriculo.pdf" target="_blank" rel="noopener">Baixar currículo</a>
+                    <a class="btn btn-outline-secondary btn-sm" href="#contato">Entrar em contato</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sobre -->
+        <section id="sobre" class="bloco">
+            <h2 class="titulo-secao">Sobre</h2>
+            <p>Sou estudante do 4º semestre de Análise e Desenvolvimento de Sistemas na FATEC Zona Leste. Gosto de entender como os sistemas funcionam, da necessidade de quem usa até as decisões de implementação no código.</p>
+            <p class="mb-0">Minha trajetória combina desenvolvimento de software, suporte técnico e análise de sistemas, com foco atual em Java, Python, bancos de dados e boas práticas de engenharia de software.</p>
+        </section>
+
+        <!-- Experiência -->
+        <section id="experiencia" class="bloco">
+            <h2 class="titulo-secao">Experiência e formação</h2>
+
+            <div class="linha-item">
+                <div class="d-flex flex-column flex-sm-row justify-content-between">
+                    <h3 class="h6 fw-semibold mb-1">Estágio em Análise de Sistemas <span class="text-body-secondary fw-normal">· PRODAM</span></h3>
+                    <small class="text-body-secondary">Out/2026 – Atual</small>
+                </div>
+                <p class="mb-0 text-body-secondary">Levantamento de requisitos, especificações, testes, documentação e apoio à evolução de sistemas.</p>
+            </div>
+
+            <div class="linha-item">
+                <div class="d-flex flex-column flex-sm-row justify-content-between">
+                    <h3 class="h6 fw-semibold mb-1">Técnico de TI <span class="text-body-secondary fw-normal">· Descomplica</span></h3>
+                    <small class="text-body-secondary">Fev/2026 – Out/2026</small>
+                </div>
+                <p class="mb-0 text-body-secondary">Atendimento aos usuários, diagnóstico de incidentes, manutenção de equipamentos e suporte a redes e infraestrutura.</p>
+            </div>
+
+            <div class="linha-item">
+                <div class="d-flex flex-column flex-sm-row justify-content-between">
+                    <h3 class="h6 fw-semibold mb-1">Análise e Desenvolvimento de Sistemas <span class="text-body-secondary fw-normal">· FATEC Zona Leste</span></h3>
+                    <small class="text-body-secondary">Conclusão em 2027</small>
+                </div>
+                <p class="mb-0 text-body-secondary">Formação voltada ao desenvolvimento de software, programação e banco de dados.</p>
+            </div>
+        </section>
+
+        <!-- Projetos -->
+        <section id="projetos" class="bloco">
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-end gap-3 mb-4">
+                <h2 class="titulo-secao mb-0">Projetos</h2>
+                <div class="btn-group btn-group-sm" role="group" aria-label="Filtrar projetos">
+                    <button type="button" class="btn btn-outline-secondary active" data-filter="todos" aria-pressed="true">Todos</button>
+                    <button type="button" class="btn btn-outline-secondary" data-filter="java" aria-pressed="false">Java</button>
+                    <button type="button" class="btn btn-outline-secondary" data-filter="python" aria-pressed="false">Python</button>
+                    <button type="button" class="btn btn-outline-secondary" data-filter="web" aria-pressed="false">Web</button>
+                </div>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-6 project-item" data-category="java">
+                    <article class="projeto h-100">
+                        <h3 class="h6 fw-semibold mb-1">
+                            <a href="https://github.com/davi-costa37/SistemaBiblioteca" target="_blank" rel="noopener">Gerenciador de Livros</a>
+                        </h3>
+                        <small class="text-body-secondary">Java</small>
+                        <p class="mt-2 mb-0 text-body-secondary">Aplicação para cadastrar, organizar e consultar livros, com filtros e acompanhamento das leituras.</p>
+                    </article>
+                </div>
+
+                <div class="col-md-6 project-item" data-category="web">
+                    <article class="projeto h-100">
+                        <h3 class="h6 fw-semibold mb-1">
+                            <a href="https://github.com/davi-costa37/Controle-Financeiro" target="_blank" rel="noopener">Controle Financeiro Web</a>
+                        </h3>
+                        <small class="text-body-secondary">JavaScript, Firebase</small>
+                        <p class="mt-2 mb-0 text-body-secondary">Gestão de receitas e despesas com autenticação, persistência de dados e interface responsiva.</p>
+                    </article>
+                </div>
+
+                <div class="col-md-6 project-item" data-category="java">
+                    <article class="projeto h-100">
+                        <h3 class="h6 fw-semibold mb-1">
+                            <a href="https://github.com/davi-costa37/Operacional-windows" target="_blank" rel="noopener">KillController SO</a>
+                        </h3>
+                        <small class="text-body-secondary">Java</small>
+                        <p class="mt-2 mb-0 text-body-secondary">Ferramenta para monitorar e encerrar processos do Windows, explorando recursos do sistema operacional.</p>
+                    </article>
+                </div>
+
+                <div class="col-md-6 project-item" data-category="python">
+                    <article class="projeto h-100">
+                        <h3 class="h6 fw-semibold mb-1">
+                            <a href="https://github.com/davi-costa37/sistema-estoque" target="_blank" rel="noopener">Sistema de Estoque</a>
+                        </h3>
+                        <small class="text-body-secondary">Python, SQLite</small>
+                        <p class="mt-2 mb-0 text-body-secondary">Controle de produtos e movimentações com consultas de estoque e banco de dados local.</p>
+                    </article>
+                </div>
+            </div>
+            <p id="filterFeedback" class="small text-body-secondary mt-3 mb-0" aria-live="polite"></p>
+        </section>
+
+        <!-- Habilidades -->
+        <section id="habilidades" class="bloco">
+            <h2 class="titulo-secao">Habilidades</h2>
+            <dl class="row mb-0">
+                <dt class="col-sm-3 fw-semibold">Linguagens</dt>
+                <dd class="col-sm-9 text-body-secondary">Java, Python, JavaScript, HTML5, CSS3</dd>
+
+                <dt class="col-sm-3 fw-semibold">Dados</dt>
+                <dd class="col-sm-9 text-body-secondary">SQL, SQLite, Firebase, Firestore</dd>
+
+                <dt class="col-sm-3 fw-semibold">Ferramentas</dt>
+                <dd class="col-sm-9 text-body-secondary mb-0">Git, GitHub, POO, Linux, Metodologias Ágeis</dd>
+            </dl>
+        </section>
+
+        <!-- Contato -->
+        <section id="contato" class="bloco">
+            <h2 class="titulo-secao">Contato</h2>
+            <p>Estou aberto a oportunidades de estágio e colaborações.</p>
+            <ul class="list-unstyled mb-3">
+                <li class="mb-1">
+                    Email:
+                    <a href="mailto:daviadscosta@gmail.com">daviadscosta@gmail.com</a>
+                    <button id="copyEmail" class="btn btn-link btn-sm p-0 ms-2 text-body-secondary" type="button" aria-label="Copiar email" title="Copiar email">
+                        <i class="bi bi-clipboard"></i>
+                    </button>
+                </li>
+                <li class="mb-1">LinkedIn: <a href="https://www.linkedin.com/in/davi-pires-3547442b1/" target="_blank" rel="noopener">/in/davi-pires-3547442b1</a></li>
+                <li class="mb-1">GitHub: <a href="https://github.com/davi-costa37" target="_blank" rel="noopener">github.com/davi-costa37</a></li>
+                <li>Currículo: <a href="Davi_Pires_Costa_Curriculo.pdf" target="_blank" rel="noopener">baixar PDF</a></li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="container site-footer">
+        <small class="text-body-secondary">© <span id="year">2026</span> Davi Pires</small>
+    </footer>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="copyToast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+            <div class="toast-body">Email copiado.</div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
